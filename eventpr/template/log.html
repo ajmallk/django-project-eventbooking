@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | Events{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="glass-container glass-toast-container"> <!-- utilizing glass-container -->
+                <h2 class="text-center text-white mb-3">Login</h2>
+
+                <form action="" method="post">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label class="form-label text-white">Username</label>
+                        <input type="text" name="username" class="form-control glass-input"
+                            placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label text-white">Password</label>
+                        <input type="password" name="password" class="form-control glass-input"
+                            placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="form-group text-center mt-4">
+                        <button type="submit" class="glass-btn btn-block">Login</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p class="text-white">Don't have an account? <a href="{% url 'register' %}" class="text-info">Sign
+                            Up</a></p>
+                    <p><a href="{% url 'password_reset' %}" class="text-warning">Forgot Password?</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

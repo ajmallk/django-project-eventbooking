@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking | Event Planner{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="glass-container">
+                <h2 class="text-center text-white mb-4">Book Your Event</h2>
+
+                <form action="" method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                    <div class="form-group">
+                        <label class="form-label text-white">{{ field.label }}</label>
+                        {{ field }} <!-- We'll add a script or widget tweak to style these if possible, or wrap them -->
+                    </div>
+                    {% endfor %}
+
+                    <div class="text-center mt-4">
+                        <button class="glass-btn btn-block">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add glass-input class to all form inputs rendered by Django
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+        el.classList.add('form-control');
+        el.classList.add('glass-input');
+        // Fix for date input if needed
+        if (el.type === 'date') {
+            el.style.colorScheme = 'dark';
+        }
+    });
+</script>
+{% endblock %}

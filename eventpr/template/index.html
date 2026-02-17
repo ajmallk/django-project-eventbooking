@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home | Events{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding: 0; position: relative;">
+
+    <!-- Glass Overlay Welcome Message -->
+    <div
+        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; width: 80%; max-width: 700px;">
+        <div class="glass-container text-center">
+            <h1 class="text-white" style="font-weight: 700; text-shadow: 0 0 10px rgba(0,0,0,0.5);">Welcome to Event
+                Planner</h1>
+            <p class="text-white lead">Discover and book the best events in town. Experience the future of event
+                management.</p>
+            <div class="mt-4">
+                <a href="{% url 'events' %}" class="glass-btn">Explore Events</a>
+                {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="glass-btn"
+                    style="background: linear-gradient(45deg, #6610f2, #6f42c1); margin-left: 10px;">Join Now</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div id="myCarousel" class="carousel slide" data-ride="carousel">
+        <!-- Indicators -->
+        <ol class="carousel-indicators">
+            <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#myCarousel" data-slide-to="1"></li>
+            <li data-target="#myCarousel" data-slide-to="2"></li>
+        </ol>
+
+        <!-- Wrapper for slides -->
+        <div class="carousel-inner">
+            <div class="item active">
+                <div
+                    style="height: 100vh; background: url({% static 'images/sample.jpg' %}) center/cover no-repeat; filter: brightness(0.7);">
+                </div>
+            </div>
+            <div class="item">
+                <div
+                    style="height: 100vh; background: url({% static 'images/sample2.jpg' %}) center/cover no-repeat; filter: brightness(0.7);">
+                </div>
+            </div>
+            <div class="item">
+                <div
+                    style="height: 100vh; background: url({% static 'images/sample3.jpg' %}) center/cover no-repeat; filter: brightness(0.7);">
+                </div>
+            </div>
+        </div>
+
+        <!-- Left and right controls -->
+        <a class="left carousel-control" href="#myCarousel" data-slide="prev" style="background: none;">
+            <span class="glyphicon glyphicon-chevron-left"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="right carousel-control" href="#myCarousel" data-slide="next" style="background: none;">
+            <span class="glyphicon glyphicon-chevron-right"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+
+</div>
+
+<!-- Additional Section -->
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="glass-container text-center" style="padding: 1.5rem;">
+                <i class="fas fa-calendar-alt fa-3x text-info mb-3"></i>
+                <h3 class="text-white">Seamless Booking</h3>
+                <p class="text-white-50">Book your favorite events with just a few clicks.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-container text-center" style="padding: 1.5rem;">
+                <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                <h3 class="text-white">Secure Platform</h3>
+                <p class="text-white-50">Your data and transactions are always safe with us.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-container text-center" style="padding: 1.5rem;">
+                <i class="fas fa-magic fa-3x text-warning mb-3"></i>
+                <h3 class="text-white">Beautiful Design</h3>
+                <p class="text-white-50">Experience a modern, transparent user interface.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

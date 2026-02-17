@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Events | Event Planner{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="glass-container text-center mb-5">
+        <h2 class="text-white">Upcoming Events</h2>
+        <p class="text-white-50">Join us for these amazing experiences.</p>
+    </div>
+
+    <div class="row">
+        {% for i in eve %}
+        <div class="col-md-4 mb-4">
+            <div class="glass-container" style="padding: 0; overflow: hidden; height: 100%;">
+                <img src="{{i.img.url}}" class="img-responsive" alt="{{i.name}}"
+                    style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 20px;">
+                    <h3 class="text-white">{{i.name}}</h3>
+                    <p class="text-white-50" style="min-height: 60px;">{{i.desc|truncatewords:20}}</p>
+
+                    <div class="text-white-50 mb-3">
+                        <p><i class="fas fa-calendar-alt text-info"></i> {{i.date}} at {{i.time}}</p>
+                        <p><i class="fas fa-map-marker-alt text-danger"></i> {{i.location}}</p>
+                        <p><i class="fas fa-tag text-success"></i> ₹{{price}}</p>
+                    </div>
+
+                    <a href="{% url 'booking' %}" class="glass-btn btn-block text-center">Book Now</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-md-12">
+            <div class="glass-container text-center">
+                <h3 class="text-white">No events scheduled yet.</h3>
+                <p class="text-white-50">Check back later for updates.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

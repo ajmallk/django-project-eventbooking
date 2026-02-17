@@ -1,0 +1,160 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --text-color: #fff;
+    --primary-color: #0d6efd;
+}
+
+body {
+    background: linear-gradient(135deg, #1f2235, #121212);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Glassmorphism Classes */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 15px;
+    padding: 2.5rem; /* Increased padding */
+    margin: 20px auto;
+    max-width: 800px; /* Default max width */
+}
+
+.glass-nav {
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: var(--glass-border);
+    margin-bottom: 0 !important;
+}
+
+.glass-input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: var(--glass-border) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 10px 15px !important;
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: #fff !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.glass-btn {
+    background: linear-gradient(45deg, #0d6efd, #0043a8);
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.glass-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+    color: white;
+}
+
+/* Navbar Overrides */
+.navbar-inverse {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: color 0.3s;
+}
+
+.navbar-inverse .navbar-nav > li > a:hover {
+    color: #fff !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Footer (if applicable, ensuring sticky footer) */
+/* Flex grower for content */
+.content-wrapper {
+    flex: 1 0 auto;
+    padding-top: 20px;
+}
+
+/* Utility */
+.text-white { color: #fff; }
+.mt-5 { margin-top: 3rem; }
+.mb-3 { margin-bottom: 1rem; }
+.text-center { text-align: center; }
+
+/* Enhanced Pop-up (Toast) Styles */
+#popup-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.glass-toast {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 300px;
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.glass-toast.success { border-left: 4px solid #28a745; }
+.glass-toast.error { border-left: 4px solid #dc3545; }
+.glass-toast.info { border-left: 4px solid #17a2b8; }
+.glass-toast.warning { border-left: 4px solid #ffc107; }
+
+.toast-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    margin-left: 10px;
+}
+.toast-close:hover { opacity: 1; }
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateX(100%); }
+}
+
+/* Form Specifics */
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
